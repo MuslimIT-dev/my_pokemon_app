@@ -1,0 +1,130 @@
+import { useParams, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+export default function AboutP() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [pokemon, setPokemon] = useState(null);
+  const [curComp, setCurComp] = useState(() => About);
+
+  const fetchPokemon = async (id) => {
+    try {
+      const res = await axios.get(`https://pokeapi.co/api/v2/pokemon/${id}`);
+      setPokemon(res.data);
+    } catch (error) {
+      console.error("Error loading pokemon:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchPokemon(id);
+  }, [id]);
+
+  const hClickInfo = (num) => {
+    switch (num) {
+      case 0:
+        setCurComp(() => About);
+        break;
+      case 1:
+        setCurComp(() => Stats);
+        break;
+      case 2:
+        setCurComp(() => Evolution);
+        break;
+      case 3:
+        setCurComp(() => Moves);
+        break;
+      default:
+        setCurComp(() => About);
+    }
+  };
+
+  const Component = curComp;
+
+  if (!pokemon) return <h2>Loading...</h2>;
+
+  return (
+    <>
+      <div>
+        <button onClick={() => navigate(-1)}>← Back</button>
+      </div>
+
+      <div>
+        <h1 className="pName">{pokemon.name}</h1>
+        <p className="id">#{pokemon.id}</p>
+        <div className="Abilities">
+          <strong>Abilities:</strong>{" "}
+          {pokemon.abilities.map((ab) => ab.ability.name).join(", ")}
+        </div>
+      </div>
+
+      <div>
+        <div className="btns">
+          <button onClick={() => hClickInfo(0)}>About</button>
+          <button onClick={() => hClickInfo(1)}>Base Stats</button>
+          <button onClick={() => hClickInfo(2)}>Evolution</button>
+          <button onClick={() => hClickInfo(3)}>Moves</button>
+        </div>
+
+        <div className="info-section">
+          <Component info={pokemon} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+// components
+function About({ info }) {
+  return (
+    <>
+      <h3>About</h3>
+      <p>Height: {info.height}</p>
+      <p>Weight: {info.weight}</p>
+      <img
+        src={info.sprites.other.home.front_default}
+        alt={info.name}
+        style={{ width: "150px" }}
+      />
+    </>
+  );
+}
+
+function Stats({ info }) {
+  return (
+    <>
+      <h3>Base Stats</h3>
+      <ul>
+        {info.stats.map((s) => (
+          <li key={s.stat.name}>
+            {s.stat.name}: {s.base_stat}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Evolution({ info }) {
+  return (
+    <>
+      <h3>Evolution (API is different)</h3>
+      <p>We need a chain from `species.url`.</p>
+    </>
+  );
+}
+
+function Moves({ info }) {
+  return (
+    <>
+      <h3>Moves</h3>
+      <ul>
+        {info.moves.slice(0, 10).map((m) => (
+          <li key={m.move.name}>{m.move.name}</li>
+        ))}
+      </ul>
+    </>
+  );
+}

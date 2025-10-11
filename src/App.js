@@ -9,6 +9,8 @@ const Pokemons = lazy(() => import('./pages/pokemons/pokemons'));
 const SoonPage = lazy(() => import('./pages/comingSoon/soon'));
 const NotFound = lazy(() => import('./pages/notFound/notFound'));
 
+const AboutP = lazy(() => import('./pages/about/about'));
+
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
@@ -23,6 +25,8 @@ function App() {
                 <Route path="/item" element={<SoonPage />}/>
                 <Route path="/stadium" element={<SoonPage />}/>
                 <Route path="*" element={<NotFound/>}/>
+
+                <Route path="/about/:id" element={<AboutP />}/>
             </Route>
         </Routes>
     </Suspense>

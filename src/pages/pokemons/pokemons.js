@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
 import axios from "axios";
 
 export default function Pokemons() {
+  const navigate = useNavigate();
   const [pokemons, setPokemons] = useState([]);
   const [listInfo, setListInfo] = useState({ next: null, previous: null });
 
@@ -24,6 +26,10 @@ export default function Pokemons() {
     }
   };
 
+  const handleClick = (id) => {
+    navigate(`/about/${id}`);
+  };
+
   useEffect(() => {
     getPokemonsList("https://pokeapi.co/api/v2/pokemon");
   }, []);
@@ -35,7 +41,7 @@ export default function Pokemons() {
         {pokemons.map((p) => (
           <li
             key={p.id}
-            onClick={}
+            onClick={handleClick(p.id)}
             style={{ border: "1px solid #ccc", borderRadius: "10px", padding: "1rem", textAlign: "center" }}
             >
             <h2>{p.name}</h2>
