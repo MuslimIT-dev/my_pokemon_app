@@ -4,6 +4,7 @@ import axios from "axios";
 
 export default function Pokemons() {
   const navigate = useNavigate();
+  const [search, setSearch] = useState("");
   const [pokemons, setPokemons] = useState([]);
   const [listInfo, setListInfo] = useState({ next: null, previous: null });
 
@@ -38,26 +39,34 @@ export default function Pokemons() {
     <>
       <div>
         <h1>Pokemons</h1>
-        <div>Sort & search</div>
+        <div style={{ marginBottom: "1rem" }}>
+          <input
+            type="text"
+            placeholder="Search Pokemon..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
       </div>
       <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem" }}>
-        {pokemons.map((p) => (
+        {pokemons.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
+          .map((p) => (
           <li
             key={p.id}
             onClick={() => handleClick(p.id)}
             style={{ border: "1px solid #ccc", borderRadius: "10px", padding: "1rem", textAlign: "center" }}
             >
             <h2>{p.name}</h2>
-            <img
-              src={p.sprites.other.home.front_default || p.sprites.front_default}
-              alt={p.name}
-              style={{ width: "120px", height: "120px" }}
-            />
             <ul>
               {p.types.map((t) => (
                 <li key={t.type.name}>{t.type.name}</li>
               ))}
             </ul>
+            <img
+              src={p.sprites.other.home.front_default || p.sprites.front_default}
+              alt={p.name}
+              style={{ width: "120px", height: "120px" }}
+            />
           </li>
         ))}
       </ul>
