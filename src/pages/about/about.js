@@ -48,16 +48,18 @@ export default function AboutP() {
   if (!pokemon) return <h2>Loading...</h2>;
 
   return (
-    <>
+    <div className="aboutPokemon">
       <div>
         <button onClick={() => navigate(-1)}>← Back</button>
       </div>
 
-      <div style={{ backgroundColor: typeColors[pokemon.types[0].type.name] || "#eee" }}>
-        <h1 className="pName">{pokemon.name}</h1>
-        <p className="id">#{pokemon.id}</p>
-        <div className="Types">
-          {pokemon.types.map((t) => t.type.name).join(", ")}
+      <div className="top" style={{ backgroundColor: typeColors[pokemon.types[0].type.name] || "#eee" }}>
+        <div>
+          <h1 className="pName">{pokemon.name}</h1>
+          <p className="id">#{pokemon.id}</p>
+          <div className="Types">
+            {pokemon.types.map((t) => t.type.name).join(", ")}
+          </div>
         </div>
         <img
           src={pokemon.sprites.other.home.front_default}
@@ -78,7 +80,7 @@ export default function AboutP() {
           <Component info={pokemon} />
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -104,7 +106,8 @@ function Stats({ info }) {
       <ul>
         {info.stats.map((s) => (
           <li key={s.stat.name}>
-            {s.stat.name}: {s.base_stat}
+            <label for="statBar">{s.stat.name}</label>
+            <progress id="statBar" value={s.base_stat} max="100">{s.base_stat}%</progress>
           </li>
         ))}
       </ul>

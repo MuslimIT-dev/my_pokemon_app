@@ -60,8 +60,8 @@ export default function Pokemons() {
         {pokemons.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
           .sort((a, b) =>
             sortOrder === "asc"
-              ? a.name.localeCompare(b.name)
-              : b.name.localeCompare(a.name)
+              ? a.types[0].type.name.localeCompare(b.types[0].type.name)
+              : b.types[0].type.name.localeCompare(a.types[0].type.name)
           )
           .map((p) => (
           <li
