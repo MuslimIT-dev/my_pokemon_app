@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
+import { typeColors } from "../colors";
 import axios from "axios";
 
 export default function Pokemons() {
   const navigate = useNavigate();
+  const [sortOrder, setSortOrder] = useState("asc");
   const [search, setSearch] = useState("");
   const [pokemons, setPokemons] = useState([]);
   const [listInfo, setListInfo] = useState({ next: null, previous: null });
@@ -47,14 +49,25 @@ export default function Pokemons() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
+        <button
+          onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
+          style={{ marginLeft: "10px" }}
+        >
+          Sort {sortOrder === "asc" ? "↓" : "↑"}
+        </button>
       </div>
       <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem" }}>
         {pokemons.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
+          .sort((a, b) =>
+            sortOrder === "asc"
+              ? a.name.localeCompare(b.name)
+              : b.name.localeCompare(a.name)
+          )
           .map((p) => (
           <li
             key={p.id}
             onClick={() => handleClick(p.id)}
-            style={{ border: "1px solid #ccc", borderRadius: "10px", padding: "1rem", textAlign: "center" }}
+            style={{ backgroundColor: typeColors[p.types[0].type.name] || "#eee" }}
             >
             <h2>{p.name}</h2>
             <ul>
