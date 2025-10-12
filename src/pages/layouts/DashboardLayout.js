@@ -1,4 +1,5 @@
 import { Outlet, Link } from 'react-router-dom';
+import './DashboardLayout.css';
 
 export default function DashboardLayout() {
     return(

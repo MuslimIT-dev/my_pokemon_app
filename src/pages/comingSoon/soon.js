@@ -1,3 +1,5 @@
+import './soon.css';
+
 export default function SoonPage(){
     return(
         <>

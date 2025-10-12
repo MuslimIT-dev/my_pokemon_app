@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import { typeColors } from "../colors";
 import axios from "axios";
+import './pokemons.css';
 
 export default function Pokemons() {
   const navigate = useNavigate();
@@ -51,12 +52,11 @@ export default function Pokemons() {
         </div>
         <button
           onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
-          style={{ marginLeft: "10px" }}
         >
           Sort {sortOrder === "asc" ? "↓" : "↑"}
         </button>
       </div>
-      <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem" }}>
+      <ul>
         {pokemons.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
           .sort((a, b) =>
             sortOrder === "asc"
@@ -78,7 +78,6 @@ export default function Pokemons() {
             <img
               src={p.sprites.other.home.front_default || p.sprites.front_default}
               alt={p.name}
-              style={{ width: "120px", height: "120px" }}
             />
           </li>
         ))}
@@ -94,7 +93,6 @@ export default function Pokemons() {
         <button
           disabled={!listInfo.next}
           onClick={() => listInfo.next && getPokemonsList(listInfo.next)}
-          style={{ marginLeft: "10px" }}
         >
             Next
         </button>

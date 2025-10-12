@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { typeColors } from "../colors";
 import axios from "axios";
+import './about.css';
 
 export default function AboutP() {
   const { id } = useParams();
