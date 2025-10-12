@@ -54,10 +54,14 @@ export default function AboutP() {
       <div>
         <h1 className="pName">{pokemon.name}</h1>
         <p className="id">#{pokemon.id}</p>
-        <div className="Abilities">
-          <strong>Abilities:</strong>{" "}
-          {pokemon.abilities.map((ab) => ab.ability.name).join(", ")}
+        <div className="Types">
+          {pokemon.types.map((t) => t.type.name).join(", ")}
         </div>
+        <img
+          src={pokemon.sprites.other.home.front_default}
+          alt={pokemon.name}
+          style={{ width: "150px" }}
+        />
       </div>
 
       <div>
@@ -83,11 +87,10 @@ function About({ info }) {
       <h3>About</h3>
       <p>Height: {info.height}</p>
       <p>Weight: {info.weight}</p>
-      <img
-        src={info.sprites.other.home.front_default}
-        alt={info.name}
-        style={{ width: "150px" }}
-      />
+      <p>
+        Abilities:{" "}
+        {info.abilities.map((ab) => ab.ability.name).join(", ")}
+      </p>
     </>
   );
 }

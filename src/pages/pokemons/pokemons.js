@@ -36,12 +36,15 @@ export default function Pokemons() {
 
   return (
     <>
-      <h1>Pokemons</h1>
+      <div>
+        <h1>Pokemons</h1>
+        <div>Sort & search</div>
+      </div>
       <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem" }}>
         {pokemons.map((p) => (
           <li
             key={p.id}
-            onClick={handleClick(p.id)}
+            onClick={() => handleClick(p.id)}
             style={{ border: "1px solid #ccc", borderRadius: "10px", padding: "1rem", textAlign: "center" }}
             >
             <h2>{p.name}</h2>
@@ -51,8 +54,8 @@ export default function Pokemons() {
               style={{ width: "120px", height: "120px" }}
             />
             <ul>
-              {p.abilities.map((ab) => (
-                <li key={ab.ability.name}>{ab.ability.name}</li>
+              {p.types.map((t) => (
+                <li key={t.type.name}>{t.type.name}</li>
               ))}
             </ul>
           </li>
