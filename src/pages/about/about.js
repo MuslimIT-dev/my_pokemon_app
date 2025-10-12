@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { typeColors } from "../colors";
 import axios from "axios";
 
 export default function AboutP() {
@@ -51,7 +52,7 @@ export default function AboutP() {
         <button onClick={() => navigate(-1)}>← Back</button>
       </div>
 
-      <div>
+      <div style={{ backgroundColor: typeColors[pokemon.types[0].type.name] || "#eee" }}>
         <h1 className="pName">{pokemon.name}</h1>
         <p className="id">#{pokemon.id}</p>
         <div className="Types">
