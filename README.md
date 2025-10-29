@@ -2,34 +2,24 @@
 ***
 
 ## Task
-The goal of this project is to create a small Pokédex-style React application that fetches data from the public **PokeAPI**.  
-The app must display a list of Pokémon with images, types, and names, allow users to search and sort them,  
-and show a detailed page for each Pokémon with its stats, abilities, and moves.
+Build a small multi-page React application (Pokédex) that:
+- Lists Pokémon fetched from the public PokeAPI with lazy loading (pagination / incremental pages).
+- Shows a detail page for a single Pokémon (image, types, abilities, stats, moves, etc).
+- Provides a search bar and sorting on the list page.
+- Uses Axios for HTTP requests.
+- Gracefully handles errors (network issues / bad requests).
+- Is responsive — on desktop the app has a left sidebar menu, on mobile the menu moves to the top.
+- Includes small UI polish: colored cards by Pokémon type, smooth hover, and accessible controls.
+This repository contains an implementation matching these specs.
 
 ## Description
-This project was built using **React**, **React Router**, and **Axios**.  
-The app fetches data from the PokeAPI and displays it in a responsive interface.  
-The main page lists Pokémon with their types and images, while the detail page shows full information.  
-The layout includes a sidebar navigation (on desktop) or a top menu (on mobile), and a footer at the bottom.  
-Each Pokémon card is color-coded based on its primary type for better visual distinction.
+TODO - How have you solved the problem?
 
 ## Installation
-To install and run the project locally:
-```bash
-npm install
-npm start
-```
-Then open http://localhost:3000 in your browser.
+Don't need any installation just open the next link: 'https://pokemonappfm.netlify.app/'
 
 ## Usage
-The app runs in a browser:
-```
-npm start
-```
-- Use the search bar to find Pokémon by name.
-- Use the sort button to sort them alphabetically.
-- Click on a Pokémon card to view its details, stats, and moves.
-- Navigate using the sidebar or top menu (on mobile).
+When you open the link you can see a list of pokemons. Click on the pokemon and you will see information about this pokemon.
 
 ### The Core Team
 
