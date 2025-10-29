@@ -1,0 +1,94 @@
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #333;
+}
+  
+input {
+    padding: 0.6rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    width: 18vw;
+}
+  
+button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+  
+button:hover {
+    background-color: #005ecb;
+}
+  
+ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    width: 95%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+  
+li {
+    background-color: #f5f5f5;
+    border-radius: 16px;
+    padding: 1rem;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+  
+li:hover {
+    transform: scale(1.05);
+}
+  
+li img {
+    width: 10vw;
+    margin-top: 0.5rem;
+}
+  
+li h2 {
+    text-transform: capitalize;
+}
+  
+li ul {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+}
+  
+li ul li {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+  
+/* Pagination buttons */
+div > button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+  
+@media (max-width: 768px) {
+    ul {
+        width: 100%;
+        grid-template-columns: repeat(1, 1fr);
+    }
+  
+    li img {
+        width: 70px;
+        height: 70px;
+    }
+}
+  
