@@ -1,6 +1,10 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { typeColors } from "../colors";
+import About from "../../components/aboutP";
+import Stats from "../../components/statsP";
+import Evolution from "../../components/evolutionP";
+import Moves from "../../components/moveP";
 import axios from "axios";
 import './about.css';
 
@@ -81,58 +85,5 @@ export default function AboutP() {
         </div>
       </div>
     </div>
-  );
-}
-
-// components
-function About({ info }) {
-  return (
-    <>
-      <h3>About</h3>
-      <p>Height: {info.height}</p>
-      <p>Weight: {info.weight}</p>
-      <p>
-        Abilities:{" "}
-        {info.abilities.map((ab) => ab.ability.name).join(", ")}
-      </p>
-    </>
-  );
-}
-
-function Stats({ info }) {
-  return (
-    <>
-      <h3>Base Stats</h3>
-      <ul>
-        {info.stats.map((s) => (
-          <li key={s.stat.name}>
-            <label for="statBar">{s.stat.name}</label>
-            <progress id="statBar" value={s.base_stat} max="100">{s.base_stat}%</progress>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
-function Evolution({ info }) {
-  return (
-    <>
-      <h3>Evolution (API is different)</h3>
-      <p>We need a chain from `species.url`.</p>
-    </>
-  );
-}
-
-function Moves({ info }) {
-  return (
-    <>
-      <h3>Moves</h3>
-      <ul>
-        {info.moves.slice(0, 10).map((m) => (
-          <li key={m.move.name}>{m.move.name}</li>
-        ))}
-      </ul>
-    </>
   );
 }
